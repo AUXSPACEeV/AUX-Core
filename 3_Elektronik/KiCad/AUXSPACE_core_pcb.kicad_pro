@@ -1047,6 +1047,24 @@
           "label": "MOUSER_PTNBR",
           "name": "MOUSER_PTNBR",
           "show": false
+        },
+        {
+          "group_by": false,
+          "label": "H(mm)",
+          "name": "H(mm)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Electrical Life(Cycles)",
+          "name": "Electrical Life(Cycles)",
+          "show": false
+        },
+        {
+          "group_by": false,
+          "label": "Operation Force(g)",
+          "name": "Operation Force(g)",
+          "show": false
         }
       ],
       "filter_string": "",

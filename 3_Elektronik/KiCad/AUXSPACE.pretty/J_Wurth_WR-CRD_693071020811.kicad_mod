@@ -102,7 +102,7 @@
   (pad "13" smd rect (at 7.85 2.98) (size 1.4 2.6) (layers "F.Cu" "F.Paste" "F.Mask")
     (thermal_bridge_angle 45) (tstamp 39bc72f5-313b-46fe-8773-536532a154e2))
   (model "${KIPRJMOD}/3D-Models/WE_693071020811 (rev1).stp"
-    (offset (xyz 0 0 0))
+    (offset (xyz 0 -5.75 7.7))
     (scale (xyz 1 1 1))
     (rotate (xyz 0 0 0))
   )
