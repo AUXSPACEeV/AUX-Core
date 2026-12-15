@@ -1,0 +1,109 @@
+ERC report (2026-12-15T01:12:53, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(26.67 mm, 99.06 mm): Symbol C21 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(33.02 mm, 99.06 mm): Symbol C24 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(82.55 mm, 111.76 mm): Symbol C20 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(109.22 mm, 35.56 mm): Symbol C12 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(124.46 mm, 105.41 mm): Symbol C9 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(132.08 mm, 105.41 mm): Symbol C10 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(143.51 mm, 35.56 mm): Symbol C18 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(177.80 mm, 54.61 mm): Symbol C23 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(199.39 mm, 104.14 mm): Symbol C7 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(207.01 mm, 104.14 mm): Symbol C8 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(245.11 mm, 60.96 mm): Symbol C22 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(266.70 mm, 105.41 mm): Symbol C16 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(43.18 mm, 134.62 mm): Symbol C4 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(106.68 mm, 133.35 mm): Symbol C25 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(242.57 mm, 114.30 mm): Symbol C19 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(64.77 mm, 46.99 mm): Symbol C15 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(74.93 mm, 46.99 mm): Symbol C17 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(85.09 mm, 46.99 mm): Symbol C14 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(198.12 mm, 41.91 mm): Symbol C13 [C_Small]
+
+***** Sheet /Baseboard/
+[multiple_net_names]: Both Power Fault and Power_Fault are attached to the same items; Power Fault will be used in the netlist
+    ; warning
+    @(76.20 mm, 109.22 mm): Label 'Power Fault'
+    @(151.13 mm, 109.22 mm): Hierarchical Label 'Power_Fault'
+[multiple_net_names]: Both Bat on ext and Bat_on_ext are attached to the same items; Bat on ext will be used in the netlist
+    ; warning
+    @(76.20 mm, 111.76 mm): Label 'Bat on ext'
+    @(151.13 mm, 111.76 mm): Hierarchical Label 'Bat_on_ext'
+
+***** Sheet /MCU/
+
+***** Sheet /Sensors and Peripherals/
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(48.26 mm, 109.22 mm): Symbol U7 Pin 9 [SDO/SA1, Bidirectional, Line]
+    @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(115.57 mm, 46.99 mm): Symbol U5 Pin 1 [SDO/SA0, Bidirectional, Line]
+    @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(115.57 mm, 49.53 mm): Symbol U5 Pin 2 [SDx, Bidirectional, Line]
+    @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(193.04 mm, 41.91 mm): Symbol U1 Pin 1 [SDO/TA0, Bidirectional, Line]
+    @(101.60 mm, 125.73 mm): Symbol U2 Pin 1 [OUT, Power output, Line]
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(193.04 mm, 44.45 mm): Symbol U1 Pin 2 [SDX, Bidirectional, Line]
+    @(101.60 mm, 125.73 mm): Symbol U2 Pin 1 [OUT, Power output, Line]
+
+***** Sheet /Power/
+[pin_to_pin]: Pins of type Bidirectional and Power output are connected
+    ; warning
+    @(208.28 mm, 104.14 mm): Symbol U8 Pin 3 [CFG3/SDA, Bidirectional, Line]
+    @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
+
+ ** ERC messages: 27  Errors 0  Warnings 27
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters

@@ -1,0 +1,6 @@
+revision:  rev-01
+date:      2026-12-15T01:13:11+01:00
+commit:    7aaf31951010b4be64da6ac8c322f4357643b59f
+worktree:  clean
+kicad-cli: 10.0.9
+checks:    ERC/DRC passed (errors only; see Reports/ for warnings)
