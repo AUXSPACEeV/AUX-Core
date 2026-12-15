@@ -27658,7 +27658,7 @@
 			)
 		)
 	)
-	(footprint "RF_Module:ESP32-S3-WROOM-1U"
+	(footprint "AUXSPACE:ESP32-S3-WROOM-1U"
 		(layer "B.Cu")
 		(uuid "3acda12d-4166-46cb-bb44-26659426e0ed")
 		(at 166.01 100 90)
@@ -28356,7 +28356,7 @@
 		(pad "41" thru_hole circle
 			(at -2.9 -0.01 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28369,7 +28369,7 @@
 		(pad "41" thru_hole circle
 			(at -2.9 1.39 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28382,7 +28382,7 @@
 		(pad "41" thru_hole circle
 			(at -2.2 -0.71 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28395,7 +28395,7 @@
 		(pad "41" thru_hole circle
 			(at -2.2 0.69 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28408,7 +28408,7 @@
 		(pad "41" thru_hole circle
 			(at -2.2 2.09 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28421,7 +28421,7 @@
 		(pad "41" thru_hole circle
 			(at -1.5 -0.01 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28445,7 +28445,7 @@
 		(pad "41" thru_hole circle
 			(at -1.5 1.39 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28458,7 +28458,7 @@
 		(pad "41" thru_hole circle
 			(at -0.8 -0.71 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28471,7 +28471,7 @@
 		(pad "41" thru_hole circle
 			(at -0.8 0.69 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28484,7 +28484,7 @@
 		(pad "41" thru_hole circle
 			(at -0.8 2.09 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28497,7 +28497,7 @@
 		(pad "41" thru_hole circle
 			(at -0.1 -0.01 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)
@@ -28510,7 +28510,7 @@
 		(pad "41" thru_hole circle
 			(at -0.1 1.39 90)
 			(size 0.6 0.6)
-			(drill 0.2)
+			(drill 0.3)
 			(property pad_prop_heatsink)
 			(layers "*.Cu" "B.Mask")
 			(remove_unused_layers no)

@@ -12656,7 +12656,7 @@
 				)
 			)
 		)
-		(property "Footprint" "RF_Module:ESP32-S3-WROOM-1U"
+		(property "Footprint" "AUXSPACE:ESP32-S3-WROOM-1U"
 			(at 0 2.54 0)
 			(show_name no)
 			(do_not_autoplace no)
