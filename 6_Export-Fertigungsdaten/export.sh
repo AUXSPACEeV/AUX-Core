@@ -6,7 +6,7 @@
 #
 # Output: 6_Export-Fertigungsdaten/<revision>/
 #   AUXSPACE_core_pcb.pdf               schematic
-#   AUXSPACE_core_pcb_{front,back,iso}.png  3D renders, transparent background
+#   AUXSPACE_core_pcb_{front,back,iso}.png  3D renders, 2048x2048, transparent background
 #   Aux-core.step                       3D model
 #   AUXSPACE_core_pcb-fab.zip           Gerbers + drill files for the fab house
 #   Layers/Gerber/                      Gerbers, job file, drill files + drill map
@@ -60,6 +60,7 @@ fi
 
 command -v kicad-cli >/dev/null || { echo "kicad-cli not found in PATH" >&2; exit 1; }
 command -v zip       >/dev/null || { echo "zip not found in PATH" >&2; exit 1; }
+command -v magick    >/dev/null || { echo "magick (ImageMagick 7) not found in PATH" >&2; exit 1; }
 
 EXPORT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO_ROOT="$(cd "$EXPORT_ROOT/.." && pwd)"
@@ -180,18 +181,36 @@ cat > "$RENDER_CFG/kicad/$KICAD_VER/3d_viewer.json" <<'EOF'
   }
 }
 EOF
+RENDER_RAW=2400   # square raw render; the board is cropped out of it
+RENDER_SIZE=2048  # final square image size in px
+RENDER_MARGIN=3   # empty border around the board, % of the image per side
 render() {
     local name="$1"; shift
+    local raw="$WORK/render-$name.png" out="$OUT/${PROJECT}_$name.png"
     # stdout is the raytracer's per-layer progress log; errors still go to stderr
     XDG_CONFIG_HOME="$RENDER_CFG" \
     kicad-cli pcb render --quality "$RENDER_QUALITY" --background transparent \
-        -w 1920 -h 1080 "$@" \
-        -o "$OUT/${PROJECT}_$name.png" "$PCB" >/dev/null
+        -w "$RENDER_RAW" -h "$RENDER_RAW" "$@" -o "$raw" "$PCB" >/dev/null
+
+    # The zoom levels below leave room around the board; if the board touches
+    # the frame it was cut off, and cropping would hide that.
+    local w h x y W H
+    read -r w h x y W H < <(magick "$raw" -format '%@ %W %H\n' info: | tr 'x+' '  ')
+    if (( x == 0 || y == 0 || x + w >= W || y + h >= H )); then
+        echo "Render '$name' is clipped at the image edge; lower its --zoom" >&2
+        exit 1
+    fi
+
+    # Crop to the board, pad to a square with a small margin, scale to size.
+    magick "$raw" -trim +repage \
+        -set option:side "%[fx:round(max(w,h)*(1+2*$RENDER_MARGIN/100))]" \
+        -background none -gravity center -extent '%[side]x%[side]' \
+        -resize "${RENDER_SIZE}x${RENDER_SIZE}" "$out"
     echo "${PROJECT}_$name.png"
 }
 render front --side top    --zoom 0.9
 render back  --side bottom --zoom 0.9
-render iso   --side top    --zoom 0.8 --rotate '-45,0,45' --perspective
+render iso   --side top    --zoom 0.75 --rotate '-45,0,45' --perspective
 
 # ── Provenance ───────────────────────────────────────────────────────────────
 step "export-info.txt"
