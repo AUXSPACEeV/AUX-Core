@@ -4394,7 +4394,7 @@
 	)
 	(text "CFG1 CFG2 CFG3 Voltage\n------------------\n 0     0    0      9V\n 0     0    1     12V\n 0     1    1     20V\n 0     1    0     28V\n 1     X    X      5V"
 		(exclude_from_sim no)
-		(at 184.15 104.902 0)
+		(at 180.848 102.87 0)
 		(effects
 			(font
 				(face "KiCad Font")
