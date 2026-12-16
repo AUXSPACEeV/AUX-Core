@@ -62,10 +62,23 @@
 
 #----------------------------------------------------------------------------------------------------
 # The mcu_meme artwork on B.Silkscreen deliberately peeks out from under U4. Where it overlaps U4's
-# exposed GND pad (pad 41 + via grid) the fab clips the silk at the mask opening; under the module
-# it is invisible anyway, so don't report it.
+# exposed GND pad (pad 41 + via grid) or J6's NPTH locating hole, the fab clips the silk at the mask
+# opening / hole; under the module it is invisible anyway, so don't report it.
 
-(rule "Silk under U4: mcu_meme logo"
+(rule "Silk under U4 / over J6 hole: mcu_meme logo"
     (severity ignore)
     (constraint silk_clearance)
-    (condition "(A.memberOfFootprint('AUXSPACE:mcu_meme') && B.memberOfFootprint('AUXSPACE:ESP32-S3-WROOM-1U')) || (B.memberOfFootprint('AUXSPACE:mcu_meme') && A.memberOfFootprint('AUXSPACE:ESP32-S3-WROOM-1U'))"))
+    (condition "(A.memberOfFootprint('AUXSPACE:mcu_meme') && (B.memberOfFootprint('AUXSPACE:ESP32-S3-WROOM-1U') || B.memberOfFootprint('AUXSPACE:J_Wurth_WR-CRD_693071020811'))) || (B.memberOfFootprint('AUXSPACE:mcu_meme') && (A.memberOfFootprint('AUXSPACE:ESP32-S3-WROOM-1U') || A.memberOfFootprint('AUXSPACE:J_Wurth_WR-CRD_693071020811')))"))
+
+#----------------------------------------------------------------------------------------------------
+# Accepted footprint limits (were position-keyed DRC exclusions, "Production was fine on alpha
+# version"; those break whenever the parts move). The limit is lowered only for these footprints,
+# so a further degradation would still be reported.
+
+(rule "J7 USB-C: signal pads to NPTH locating pegs"
+    (constraint hole_clearance (min 0.16mm))
+    (condition "A.memberOfFootprint('AUXSPACE:J_Wurth_WR-USB_629722000214') && B.memberOfFootprint('AUXSPACE:J_Wurth_WR-USB_629722000214')"))
+
+(rule "SW2/SW3 WS-TASU: annular ring of mounting pads"
+    (constraint annular_width (min 0.06mm))
+    (condition "A.memberOfFootprint('AUXSPACE:SW_Wurth_WS-TASU_434331013822')"))
