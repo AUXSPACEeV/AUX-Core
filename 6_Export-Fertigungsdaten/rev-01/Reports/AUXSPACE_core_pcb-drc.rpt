@@ -1,64 +1,16 @@
 ** Drc report for AUXSPACE_core_pcb.kicad_pcb **
-** Created on 2026-12-19T01:04:19 **
+** Created on 2026-12-19T10:52:12 **
 ** Report includes: Errors, Warnings **
 
-** Found 16 DRC violations **
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(145.9750 mm, 98.2500 mm): Pad 9 [GND] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(145.9750 mm, 97.2500 mm): Pad 7 [unconnected-(U7-INT-Pad7)] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(145.9750 mm, 97.7500 mm): Pad 8 [/MCU/MAG_DRDY] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(146.4875 mm, 97.2375 mm): Pad 6 [+3V3] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(147.5000 mm, 98.2500 mm): Pad 2 [GND] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(147.5000 mm, 97.7500 mm): Pad 3 [GND] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(147.5000 mm, 97.2500 mm): Pad 4 [Net-(U7-C1)] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(150.5275 mm, 95.7775 mm): Reference field of U6
-    @(151.6275 mm, 96.4025 mm): Pad 2 [+3V3] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(150.5275 mm, 95.7775 mm): Reference field of U6
-    @(151.6275 mm, 95.1525 mm): Pad 3 [GND] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7375 mm, 98.0000 mm): Reference field of U7
-    @(146.9875 mm, 97.2375 mm): Pad 5 [+3V3] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(150.5275 mm, 95.7775 mm): Reference field of U6
-    @(149.4275 mm, 96.4025 mm): Pad 7 [/MCU/I2C0_SDA] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(150.5275 mm, 95.7775 mm): Reference field of U6
-    @(149.4275 mm, 95.1525 mm): Pad 6 [unconnected-(U6-SDO-Pad6)] of U6 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.9728 mm, 104.3729 mm): Reference field of U1
-    @(146.0211 mm, 103.8729 mm): Pad 12 [+3V3] of U1 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.9728 mm, 104.3729 mm): Reference field of U1
-    @(146.0211 mm, 104.3729 mm): Pad 13 [/MCU/I2C0_SCL] of U1 on F.Cu
+** Found 18 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(123.8000 mm, 89.4000 mm): Segment of SW3 on F.Silkscreen
+    @(124.5508 mm, 91.2107 mm): PCB text 'BOOTSEL' on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: board setup constraints silk; warning
+    @(124.5508 mm, 91.2107 mm): PCB text 'BOOTSEL' on F.Silkscreen
+    @(125.2000 mm, 92.3218 mm): Circle of U8 on F.Silkscreen
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(146.9728 mm, 104.3729 mm): Reference field of U1
@@ -67,6 +19,62 @@
     Local override; warning
     @(146.9728 mm, 104.3729 mm): Reference field of U1
     @(147.9245 mm, 104.8729 mm): Pad 5 [+3V3] of U1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(145.9601 mm, 98.5062 mm): Pad 9 [GND] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(145.9601 mm, 97.5062 mm): Pad 7 [unconnected-(U7-INT-Pad7)] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(145.9601 mm, 98.0062 mm): Pad 8 [/MCU/MAG_DRDY] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(146.4726 mm, 97.4937 mm): Pad 6 [+3V3] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(147.4851 mm, 98.5062 mm): Pad 2 [GND] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(147.4851 mm, 98.0062 mm): Pad 3 [GND] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(147.4851 mm, 97.5062 mm): Pad 4 [Net-(U7-C1)] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(146.9726 mm, 97.4937 mm): Pad 5 [+3V3] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.5275 mm, 95.7775 mm): Reference field of U6
+    @(151.6275 mm, 96.4025 mm): Pad 2 [+3V3] of U6 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.5275 mm, 95.7775 mm): Reference field of U6
+    @(149.4275 mm, 95.1525 mm): Pad 6 [unconnected-(U6-SDO-Pad6)] of U6 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.5275 mm, 95.7775 mm): Reference field of U6
+    @(149.4275 mm, 96.4025 mm): Pad 7 [/MCU/I2C0_SDA] of U6 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.5275 mm, 95.7775 mm): Reference field of U6
+    @(151.6275 mm, 95.1525 mm): Pad 3 [GND] of U6 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.9728 mm, 104.3729 mm): Reference field of U1
+    @(146.0211 mm, 103.8729 mm): Pad 12 [+3V3] of U1 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.9728 mm, 104.3729 mm): Reference field of U1
+    @(146.0211 mm, 104.3729 mm): Pad 13 [/MCU/I2C0_SCL] of U1 on F.Cu
 
 ** Found 0 unconnected pads **
 
