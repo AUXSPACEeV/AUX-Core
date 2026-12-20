@@ -1,7 +1,9 @@
 revision:  rev-01
-date:      2026-12-19T10:52:48+01:00
-commit:    c43c9b470100407f01e218b175f537e133e2bb8f
+date:      2026-12-20T13:55:37+01:00
+commit:    31a128f6ef46580a89930342b4bc698061a07f33
 worktree:  DIRTY (uncommitted changes in 3_Elektronik/KiCad, export does not match the commit)
             M 3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pcb
+            M 3_Elektronik/KiCad/mcu.kicad_sch
+            M 3_Elektronik/KiCad/sensors.kicad_sch
 kicad-cli: 10.0.9
 checks:    ERC/DRC passed (errors only; see Reports/ for warnings)

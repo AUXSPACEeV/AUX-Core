@@ -2683,6 +2683,16 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 80.01) (xy 78.74 80.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "138e7b30-e7a4-4ebe-8e7d-7f70dfe41673")
+	)
+	(wire
+		(pts
 			(xy 207.01 102.87) (xy 204.47 102.87)
 		)
 		(stroke
@@ -2960,16 +2970,6 @@
 			(type default)
 		)
 		(uuid "596bb3d7-8f71-495b-a992-7a1624f55263")
-	)
-	(wire
-		(pts
-			(xy 59.69 80.01) (xy 78.74 80.01)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5b269895-ac79-4514-8d85-0a40413d228e")
 	)
 	(wire
 		(pts
@@ -3313,6 +3313,16 @@
 	)
 	(wire
 		(pts
+			(xy 59.69 85.09) (xy 78.74 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a6786924-3cfb-45ec-9a95-9b58b6f6a442")
+	)
+	(wire
+		(pts
 			(xy 74.93 41.91) (xy 74.93 44.45)
 		)
 		(stroke
@@ -3490,16 +3500,6 @@
 			(type default)
 		)
 		(uuid "e6225862-2da4-4295-bf62-81fe0b806e0e")
-	)
-	(wire
-		(pts
-			(xy 59.69 85.09) (xy 78.74 85.09)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e7a971e2-f514-4657-9abe-eedefeb5ecf3")
 	)
 	(wire
 		(pts
@@ -3858,7 +3858,7 @@
 	)
 	(hierarchical_label "SD_CLK"
 		(shape passive)
-		(at 59.69 85.09 180)
+		(at 59.69 80.01 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3869,7 +3869,7 @@
 	)
 	(hierarchical_label "SD_DAT1"
 		(shape passive)
-		(at 59.69 80.01 180)
+		(at 59.69 85.09 180)
 		(effects
 			(font
 				(size 1.27 1.27)
