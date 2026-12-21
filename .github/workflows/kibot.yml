@@ -20,10 +20,6 @@ concurrency:
   group: kicad-ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  SCH: 3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_sch
-  PCB: 3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pcb
-
 jobs:
   kibot:
     name: ERC / DRC / outputs
@@ -40,6 +36,15 @@ jobs:
 
       - name: Mark workspace safe for git
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Find KiCad project
+        # Same lookup as export.sh: the only .kicad_pro in the repo, or
+        # PROJECT_FILE in export.conf. Sets $SCH and $PCB for the steps below.
+        run: |
+          pro="$(bash export.sh --print-project)"
+          echo "Project: $pro"
+          echo "SCH=${pro%.kicad_pro}.kicad_sch" >> "$GITHUB_ENV"
+          echo "PCB=${pro%.kicad_pro}.kicad_pcb" >> "$GITHUB_ENV"
 
       - name: Run KiBot
         # -F: fail the job if ERC/DRC found errors (outputs are still built)
