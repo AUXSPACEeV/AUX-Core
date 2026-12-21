@@ -5,16 +5,20 @@
 #   e.g. ./export.sh rev-03
 #   (or ./export-docker.sh with the same arguments, if KiCad isn't installed)
 #
-# Output: 6_Export-Fertigungsdaten/<revision>/
-#   AUXSPACE_core_pcb.pdf               schematic
-#   AUXSPACE_core_pcb_{front,back,iso}.png  3D renders, 2048x2048, transparent background
-#   Aux-core.step                       3D model
-#   AUXSPACE_core_pcb-fab.zip           Gerbers + drill files for the fab house
-#   Layers/Gerber/                      Gerbers, job file, drill files + drill map
-#   Layers/PDF/                         one PDF per layer
-#   Assembly/                           BOM + pick & place (front/back)
-#   Reports/                            ERC + DRC reports
-#   export-info.txt                     git commit / KiCad version the export came from
+# Works for any repository made from the AUXSPACE stack template; the KiCad
+# project and the export folder are found automatically (see "Project" below).
+# Per-project settings go in export.conf next to this script.
+#
+# Output: <export dir>/<revision>/
+#   <project>.pdf                     schematic
+#   <project>_{front,back,iso}.png    3D renders, transparent background
+#   <project>.step                    3D model
+#   <project>-fab.zip                 Gerbers + drill files for the fab house
+#   Layers/Gerber/                    Gerbers, job file, drill files + drill map
+#   Layers/PDF/                       one PDF per layer
+#   Assembly/                         BOM + pick & place (front/back)
+#   Reports/                          ERC + DRC reports
+#   export-info.txt                   git commit / KiCad version the export came from
 #
 # The project is copied to a temp dir and its zones are refilled there before
 # anything is exported, so a stale zone fill in the committed board can't end
@@ -22,29 +26,65 @@
 
 set -euo pipefail
 
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
 usage() {
     cat <<EOF
 Usage: $(basename "$0") [options] <revision>
 
 Options:
+  -p, --project FILE   KiCad project (.kicad_pro) to export, if not found
+                       automatically
   -f, --force          Delete and regenerate <revision> if it already exists
   -i, --ignore-errors  Export even if ERC/DRC report errors
   -q, --fast           Basic-quality renders (much faster than ray tracing)
   -h, --help           Show this help
+
+Settings: $REPO_ROOT/export.conf (optional)
 EOF
 }
 
+# ── Settings (export.conf overrides these) ───────────────────────────────────
+PROJECT_FILE=""      # .kicad_pro, relative to the repo root; empty = auto-detect
+EXPORT_DIR=""        # relative to the repo root; empty = the <n>_Export* folder
+FAB_LAYERS=""        # empty = all copper layers + paste, silkscreen, mask, edge cuts
+BOM_FIELDS=""        # empty = the columns set up in KiCad's BOM dialog
+BOM_LABELS=""
+BOM_GROUP_BY=""
+STEP_NAME=""         # empty = <project>.step
+RENDER_SIZE=2048     # final square render size in px
+RENDER_MARGIN=3      # empty border around the board, % of the image per side
+RENDER_ZOOM=0.9      # front/back renders; lower it if a render is clipped
+RENDER_ISO_ZOOM=0.75 # isometric render
+# KICAD_IMAGE is read by export-docker.sh only.
+
+if [[ -f "$REPO_ROOT/export.conf" ]]; then
+    # shellcheck source=/dev/null
+    source "$REPO_ROOT/export.conf"
+fi
+
+# ── Arguments ────────────────────────────────────────────────────────────────
 FORCE=0
 IGNORE_ERRORS=0
 RENDER_QUALITY=user
 REVISION=""
+SHOW_HELP=0
+PRINT=""
 
 while [[ $# -gt 0 ]]; do
     case "$1" in
+        -p|--project)
+            [[ $# -ge 2 ]] || { echo "$1 needs a file" >&2; exit 2; }
+            PROJECT_FILE="$2"; shift ;;
+        --project=*)        PROJECT_FILE="${1#*=}" ;;
         -f|--force)         FORCE=1 ;;
         -i|--ignore-errors) IGNORE_ERRORS=1 ;;
         -q|--fast)          RENDER_QUALITY=basic ;;
-        -h|--help)          usage; exit 0 ;;
+        -h|--help)          SHOW_HELP=1 ;;
+        # For tooling: print the project (.kicad_pro, relative to the repo root)
+        # or its KiCad version and exit. Used by export-docker.sh and the CI.
+        --print-project)       PRINT=project ;;
+        --print-kicad-version) PRINT=kicad-version ;;
         -*)                 echo "Unknown option: $1" >&2; usage >&2; exit 2 ;;
         *)
             [[ -z "$REVISION" ]] || { echo "Only one revision allowed" >&2; exit 2; }
@@ -53,34 +93,104 @@ while [[ $# -gt 0 ]]; do
     shift
 done
 
+if [[ $SHOW_HELP -eq 1 && -z "$PRINT" ]]; then
+    usage; exit 0
+fi
+
+# Paths are taken relative to the repo root; that is also where the container
+# mounts the repo, so relative paths work the same inside and outside of it.
+abspath() { [[ "$1" == /* ]] && echo "$1" || echo "$REPO_ROOT/$1"; }
+relpath() { echo "${1#"$REPO_ROOT"/}"; }
+
+# ── Project ──────────────────────────────────────────────────────────────────
+# Without --project / PROJECT_FILE: the one .kicad_pro in the repo (up to two
+# folders deep). KiCad project templates (a folder with meta/info.html, like
+# METER-Avionic-Stack-Template) only count if there is no other project.
+if [[ -z "$PROJECT_FILE" ]]; then
+    mapfile -t found < <(find "$REPO_ROOT" -maxdepth 3 \
+        \( -name .git -o -name .history -o -name '*-backups' \) -prune \
+        -o -name '*.kicad_pro' -print | sort)
+    projects=()
+    for f in "${found[@]}"; do
+        [[ -f "$(dirname "$f")/meta/info.html" ]] || projects+=("$f")
+    done
+    [[ ${#projects[@]} -gt 0 ]] || projects=("${found[@]}")
+    if [[ ${#projects[@]} -ne 1 ]]; then
+        if [[ ${#projects[@]} -eq 0 ]]; then
+            echo "No KiCad project (.kicad_pro) found in $REPO_ROOT" >&2
+        else
+            echo "Several KiCad projects found:" >&2
+            for f in "${projects[@]}"; do echo "  $(relpath "$f")" >&2; done
+        fi
+        echo "Pick one with --project or PROJECT_FILE in export.conf." >&2
+        exit 2
+    fi
+    PROJECT_FILE="${projects[0]}"
+fi
+PROJECT_FILE="$(abspath "$PROJECT_FILE")"
+[[ "$PROJECT_FILE" == *.kicad_pro && -f "$PROJECT_FILE" ]] \
+    || { echo "Not a KiCad project: $PROJECT_FILE" >&2; exit 2; }
+KICAD_DIR="$(dirname "$PROJECT_FILE")"
+PROJECT="$(basename "$PROJECT_FILE" .kicad_pro)"
+[[ -f "$KICAD_DIR/$PROJECT.kicad_sch" && -f "$KICAD_DIR/$PROJECT.kicad_pcb" ]] || {
+    echo "$(relpath "$KICAD_DIR") needs $PROJECT.kicad_sch and $PROJECT.kicad_pcb" >&2
+    exit 2
+}
+
+case "$PRINT" in
+    project)
+        relpath "$PROJECT_FILE"
+        exit 0 ;;
+    kicad-version)
+        # "10.0" from (generator_version "10.0"), KiCad 8 and newer
+        ver="$(grep -m1 -o '(generator_version "[0-9.]*")' "$KICAD_DIR/$PROJECT.kicad_pcb" \
+            | grep -o '[0-9][0-9.]*' || true)"
+        [[ -n "$ver" ]] || { echo "Can't tell the KiCad version of $PROJECT.kicad_pcb" >&2; exit 1; }
+        echo "$ver"
+        exit 0 ;;
+esac
+
+# ── Export folder ────────────────────────────────────────────────────────────
+if [[ -z "$EXPORT_DIR" ]]; then
+    mapfile -t found < <(find "$REPO_ROOT" -mindepth 1 -maxdepth 1 -type d \
+        -name '[0-9]*_Export*' | sort)
+    if [[ ${#found[@]} -ne 1 ]]; then
+        echo "Expected one <n>_Export* folder in the repo root, found ${#found[@]}." >&2
+        echo "Set EXPORT_DIR in export.conf." >&2
+        exit 2
+    fi
+    EXPORT_DIR="${found[0]}"
+fi
+EXPORT_ROOT="$(abspath "$EXPORT_DIR")"
+[[ -d "$EXPORT_ROOT" ]] || { echo "Export folder $EXPORT_ROOT does not exist" >&2; exit 2; }
+
 [[ -n "$REVISION" ]] || { usage >&2; exit 2; }
 if [[ ! "$REVISION" =~ ^[A-Za-z0-9._-]+$ || "$REVISION" == "." || "$REVISION" == ".." ]]; then
     echo "Invalid revision name '$REVISION' (allowed: letters, digits, . _ -)" >&2
     exit 2
 fi
 
-command -v kicad-cli >/dev/null || { echo "kicad-cli not found in PATH" >&2; exit 1; }
-command -v zip       >/dev/null || { echo "zip not found in PATH" >&2; exit 1; }
-command -v magick    >/dev/null || { echo "magick (ImageMagick 7) not found in PATH" >&2; exit 1; }
+for tool in kicad-cli zip rsync magick python3; do
+    command -v "$tool" >/dev/null || {
+        echo "$tool not found in PATH (or use ./export-docker.sh)" >&2; exit 1; }
+done
 
-REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-EXPORT_ROOT="$REPO_ROOT/6_Export-Fertigungsdaten"
-KICAD_DIR="$REPO_ROOT/3_Elektronik/KiCad"
-PROJECT=AUXSPACE_core_pcb
 OUT="$EXPORT_ROOT/$REVISION"
-
 if [[ -e "$OUT" ]]; then
     if [[ $FORCE -eq 1 ]]; then
-        echo "Removing existing $OUT"
+        echo "Removing existing $(relpath "$OUT")"
         rm -rf -- "$OUT"
     else
-        echo "$OUT already exists; use --force to regenerate it" >&2
+        echo "$(relpath "$OUT") already exists; use --force to regenerate it" >&2
         exit 1
     fi
 fi
 
+echo "Project: $(relpath "$PROJECT_FILE")"
+echo "Output:  $(relpath "$OUT")"
+
 # ── Work on a copy so refilling zones never touches the working tree ─────────
-WORK="$(mktemp -d "${TMPDIR:-/tmp}/aux-core-export.XXXXXX")"
+WORK="$(mktemp -d "${TMPDIR:-/tmp}/kicad-export.XXXXXX")"
 trap 'rm -rf -- "$WORK"' EXIT
 rsync -a --exclude '.history' --exclude '*-backups' --exclude '~*.lck' \
     --exclude '_autosave-*' "$KICAD_DIR/" "$WORK/"
@@ -112,7 +222,7 @@ fi
 
 if [[ ${#FAILED[@]} -gt 0 ]]; then
     echo >&2
-    echo "${FAILED[*]} reported errors, see $OUT/Reports/" >&2
+    echo "${FAILED[*]} reported errors, see $(relpath "$OUT")/Reports/" >&2
     if [[ $IGNORE_ERRORS -eq 0 ]]; then
         echo "Aborting. Fix them or rerun with --ignore-errors." >&2
         exit 1
@@ -121,7 +231,20 @@ if [[ ${#FAILED[@]} -gt 0 ]]; then
 fi
 
 # ── Fabrication ──────────────────────────────────────────────────────────────
-FAB_LAYERS="F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+if [[ -z "$FAB_LAYERS" ]]; then
+    # Copper layers in stack order, from the board's own layer table:
+    #   (layers
+    #       (0 "F.Cu" signal)
+    #       (4 "In1.Cu" signal) ...
+    COPPER="$(awk '/^\t\(layers$/ { in_layers = 1; next }
+                   in_layers && /^\t\)/ { exit }
+                   in_layers && match($0, /"(F|B|In[0-9]+)\.Cu"/) {
+                       printf "%s%s", sep, substr($0, RSTART + 1, RLENGTH - 2); sep = ","
+                   }' "$PCB")"
+    [[ -n "$COPPER" ]] || { echo "No copper layers found in $PROJECT.kicad_pcb; set FAB_LAYERS" >&2; exit 1; }
+    FAB_LAYERS="$COPPER,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts"
+fi
+echo "Layers: $FAB_LAYERS"
 
 step "Gerbers"
 kicad-cli pcb export gerbers -l "$FAB_LAYERS" --no-protel-ext \
@@ -145,11 +268,34 @@ kicad-cli pcb export pdf -l "$FAB_LAYERS" --cl Edge.Cuts --mode-separate \
 
 # ── Assembly ─────────────────────────────────────────────────────────────────
 step "BOM"
-kicad-cli sch export bom \
-    --fields 'Reference,Value,Footprint,${QUANTITY},MPN,Manufacturer,LCSC_PTNBR,MOUSER_PTNBR,WE_PTNBR,VOELKNER_PTNBR,Description,${DNP}' \
-    --labels 'Reference,Value,Footprint,Qty,MPN,Manufacturer,LCSC,Mouser,Wuerth,Voelkner,Description,DNP' \
-    --group-by 'Value,Footprint,MPN' \
-    -o "$OUT/Assembly/$PROJECT-bom.csv" "$SCH"
+if [[ -z "$BOM_FIELDS" ]]; then
+    # The columns shown in KiCad's "Edit Symbol Fields" / BOM dialog, as saved
+    # in the .kicad_pro, so the CSV matches what you see in KiCad.
+    { read -r BOM_FIELDS; read -r BOM_LABELS; read -r BOM_GROUP_BY; } < <(
+        python3 -I - "$WORK/$PROJECT.kicad_pro" <<'PY'
+import json, sys
+try:
+    with open(sys.argv[1]) as f:
+        cols = json.load(f)["schematic"]["bom_settings"]["fields_ordered"]
+except (OSError, ValueError, KeyError, TypeError):
+    cols = []
+shown = [c for c in cols if c.get("show")]
+print(",".join(c["name"] for c in shown))
+print(",".join(c.get("label") or c["name"] for c in shown))
+print(",".join(c["name"] for c in cols if c.get("group_by")))
+PY
+    )
+fi
+bom_args=()
+if [[ -n "$BOM_FIELDS" ]]; then
+    bom_args+=(--fields "$BOM_FIELDS")
+    [[ -n "$BOM_LABELS" ]] && bom_args+=(--labels "$BOM_LABELS")
+    echo "Columns: ${BOM_LABELS:-$BOM_FIELDS}"
+else
+    echo "No BOM columns set up in the project; using kicad-cli's defaults"
+fi
+[[ -n "$BOM_GROUP_BY" ]] && bom_args+=(--group-by "$BOM_GROUP_BY")
+kicad-cli sch export bom "${bom_args[@]}" -o "$OUT/Assembly/$PROJECT-bom.csv" "$SCH"
 
 step "Pick & place"
 for side in front back; do
@@ -159,7 +305,7 @@ done
 
 # ── 3D ───────────────────────────────────────────────────────────────────────
 step "STEP"
-kicad-cli pcb export step --subst-models -f -o "$OUT/Aux-core.step" "$PCB"
+kicad-cli pcb export step --subst-models -f -o "$OUT/${STEP_NAME:-$PROJECT.step}" "$PCB"
 
 step "Renders ($RENDER_QUALITY quality, transparent background)"
 # --quality high turns on a floor plane whose shadow ends up as a grey,
@@ -182,9 +328,7 @@ cat > "$RENDER_CFG/kicad/$KICAD_VER/3d_viewer.json" <<'EOF'
   }
 }
 EOF
-RENDER_RAW=2400   # square raw render; the board is cropped out of it
-RENDER_SIZE=2048  # final square image size in px
-RENDER_MARGIN=3   # empty border around the board, % of the image per side
+RENDER_RAW=$(( RENDER_SIZE * 120 / 100 ))  # square raw render; the board is cropped out of it
 render() {
     local name="$1"; shift
     local raw="$WORK/render-$name.png" out="$OUT/${PROJECT}_$name.png"
@@ -193,12 +337,12 @@ render() {
     kicad-cli pcb render --quality "$RENDER_QUALITY" --background transparent \
         -w "$RENDER_RAW" -h "$RENDER_RAW" "$@" -o "$raw" "$PCB" >/dev/null
 
-    # The zoom levels below leave room around the board; if the board touches
-    # the frame it was cut off, and cropping would hide that.
+    # The zoom levels leave room around the board; if the board touches the
+    # frame it was cut off, and cropping would hide that.
     local w h x y W H
     read -r w h x y W H < <(magick "$raw" -format '%@ %W %H\n' info: | tr 'x+' '  ')
     if (( x == 0 || y == 0 || x + w >= W || y + h >= H )); then
-        echo "Render '$name' is clipped at the image edge; lower its --zoom" >&2
+        echo "Render '$name' is clipped at the image edge; lower RENDER_ZOOM / RENDER_ISO_ZOOM in export.conf" >&2
         exit 1
     fi
 
@@ -209,9 +353,9 @@ render() {
         -resize "${RENDER_SIZE}x${RENDER_SIZE}" "$out"
     echo "${PROJECT}_$name.png"
 }
-render front --side top    --zoom 0.9
-render back  --side bottom --zoom 0.9
-render iso   --side top    --zoom 0.75 --rotate '-45,0,45' --perspective
+render front --side top    --zoom "$RENDER_ZOOM"
+render back  --side bottom --zoom "$RENDER_ZOOM"
+render iso   --side top    --zoom "$RENDER_ISO_ZOOM" --rotate '-45,0,45' --perspective
 
 # ── Provenance ───────────────────────────────────────────────────────────────
 step "export-info.txt"
@@ -219,22 +363,27 @@ COMMIT="$(git -C "$REPO_ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
 DIRTY="$(git -C "$REPO_ROOT" status --porcelain -- "$KICAD_DIR" 2>/dev/null || true)"
 {
     echo "revision:  $REVISION"
+    echo "project:   $(relpath "$PROJECT_FILE")"
     echo "date:      $(date -Iseconds)"
     echo "commit:    $COMMIT"
     if [[ -n "$DIRTY" ]]; then
-        echo "worktree:  DIRTY (uncommitted changes in 3_Elektronik/KiCad, export does not match the commit)"
+        echo "worktree:  DIRTY (uncommitted changes in $(relpath "$KICAD_DIR"), export does not match the commit)"
         echo "$DIRTY" | sed 's/^/           /'
     else
         echo "worktree:  clean"
     fi
     echo "kicad-cli: $(kicad-cli version)"
-    echo "checks:    ${FAILED[*]:-ERC/DRC passed (errors only; see Reports/ for warnings)}"
+    if [[ ${#FAILED[@]} -gt 0 ]]; then
+        echo "checks:    ${FAILED[*]} FAILED, exported anyway (--ignore-errors); see Reports/"
+    else
+        echo "checks:    ERC/DRC passed (errors only; see Reports/ for warnings)"
+    fi
 } > "$OUT/export-info.txt"
 cat "$OUT/export-info.txt"
 
 if [[ -n "$DIRTY" ]]; then
     echo >&2
-    echo "WARNING: 3_Elektronik/KiCad has uncommitted changes; commit before ordering." >&2
+    echo "WARNING: $(relpath "$KICAD_DIR") has uncommitted changes; commit before ordering." >&2
 fi
 
-step "Done: $OUT"
+step "Done: $(relpath "$OUT")"

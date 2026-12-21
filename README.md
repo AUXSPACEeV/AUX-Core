@@ -52,6 +52,27 @@ To enter download mode, press and hold BOOTSEL at startup.
 | [`5_Tests`](./5_Tests)                                     | Test results and oscillograms                     |
 | [`6_Export-Fertigungsdaten`](./6_Export-Fertigungsdaten)   | Manufacturing data, BOMs, schematics and STEP files |
 
+## Manufacturing data export
+
+[`export.sh`](./export.sh) runs ERC/DRC and writes Gerbers, drill files, the fab zip,
+schematic and layer PDFs, BOM, pick & place, a STEP model and 3D renders for one board
+revision to `6_Export-Fertigungsdaten/<revision>/`:
+
+```bash
+./export.sh rev-01           # needs kicad-cli, ImageMagick 7, zip, rsync, python3
+./export-docker.sh rev-01    # same, but only needs docker or podman
+./export.sh --help           # options (--fast renders, --force, --ignore-errors)
+```
+
+The scripts are the generic ones from the
+[Avionic-Stack-Template](https://github.com/AUXSPACEeV/Avionic-Stack-Template); this board's
+settings (KiCad 10.0.9 for the container, BOM columns, STEP file name) are in
+[`export.conf`](./export.conf).
+
+The container only sees this repository, so every 3D model must be in
+[`3_Elektronik/KiCad/3D-Models`](./3_Elektronik/KiCad/3D-Models), embedded in the board, or from
+KiCad's own library (`${KICAD10_3DMODEL_DIR}`).
+
 ## License
 
 Hardware is released under the CERN Open Hardware Licence Version 2 - Permissive,
