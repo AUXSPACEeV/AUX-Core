@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Generate the manufacturing data for one board revision with kicad-cli.
 #
-# Usage: 6_Export-Fertigungsdaten/export.sh [options] <revision>
-#   e.g. 6_Export-Fertigungsdaten/export.sh rev-03
+# Usage: ./export.sh [options] <revision>
+#   e.g. ./export.sh rev-03
+#   (or ./export-docker.sh with the same arguments, if KiCad isn't installed)
 #
 # Output: 6_Export-Fertigungsdaten/<revision>/
 #   AUXSPACE_core_pcb.pdf               schematic
@@ -62,8 +63,8 @@ command -v kicad-cli >/dev/null || { echo "kicad-cli not found in PATH" >&2; exi
 command -v zip       >/dev/null || { echo "zip not found in PATH" >&2; exit 1; }
 command -v magick    >/dev/null || { echo "magick (ImageMagick 7) not found in PATH" >&2; exit 1; }
 
-EXPORT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(cd "$EXPORT_ROOT/.." && pwd)"
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+EXPORT_ROOT="$REPO_ROOT/6_Export-Fertigungsdaten"
 KICAD_DIR="$REPO_ROOT/3_Elektronik/KiCad"
 PROJECT=AUXSPACE_core_pcb
 OUT="$EXPORT_ROOT/$REVISION"
