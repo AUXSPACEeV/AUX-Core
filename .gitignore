@@ -31,7 +31,8 @@ fp-info-cache
 
 # Exported BOM files
 *.xml
-*.csv
+# We actually want the .csv files to stay
+# *.csv
 
 # Archived Backups (KiCad 6.0)
 **/*-backups/*.zip
