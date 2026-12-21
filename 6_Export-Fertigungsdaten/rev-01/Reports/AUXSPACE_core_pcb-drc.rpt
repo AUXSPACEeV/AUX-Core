@@ -1,5 +1,5 @@
 ** Drc report for AUXSPACE_core_pcb.kicad_pcb **
-** Created on 2026-12-20T13:55:01 **
+** Created on 2026-12-21T19:16:58 **
 ** Report includes: Errors, Warnings **
 
 ** Found 18 DRC violations **
@@ -22,15 +22,15 @@
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(146.7226 mm, 98.2562 mm): Reference field of U7
-    @(145.9601 mm, 98.5062 mm): Pad 9 [GND] of U7 on F.Cu
-[silk_over_copper]: Silkscreen clipped by solder mask
-    Local override; warning
-    @(146.7226 mm, 98.2562 mm): Reference field of U7
     @(145.9601 mm, 97.5062 mm): Pad 7 [unconnected-(U7-INT-Pad7)] of U7 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(146.7226 mm, 98.2562 mm): Reference field of U7
     @(145.9601 mm, 98.0062 mm): Pad 8 [/MCU/MAG_DRDY] of U7 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Reference field of U7
+    @(145.9601 mm, 98.5062 mm): Pad 9 [GND] of U7 on F.Cu
 [silk_over_copper]: Silkscreen clipped by solder mask
     Local override; warning
     @(146.7226 mm, 98.2562 mm): Reference field of U7
