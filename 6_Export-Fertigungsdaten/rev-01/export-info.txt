@@ -1,12 +1,8 @@
 revision:  rev-01
 project:   3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pro
-date:      2026-12-22T02:01:34+01:00
-commit:    bdebf0d2069cc5032dd14ce4d53377322b648fc3
+date:      2026-12-22T02:27:06+01:00
+commit:    59ea358448e3ba1bb5735003a3fcdadc8330e418
 worktree:  DIRTY (uncommitted changes in 3_Elektronik/KiCad, export does not match the commit)
-           M  3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pcb
-           M  3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pro
-           M  3_Elektronik/KiCad/mcu.kicad_sch
-           M  3_Elektronik/KiCad/power.kicad_sch
-           M  3_Elektronik/KiCad/sensors.kicad_sch
+            M 3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pcb
 kicad-cli: 10.0.9
 checks:    ERC/DRC passed (errors only; see Reports/ for warnings)
