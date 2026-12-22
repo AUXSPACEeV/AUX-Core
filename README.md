@@ -13,7 +13,7 @@ with other Auxspace Avionics stack components, such as
 
 ## Features
 
-* **Barometer** DPS310/DPS368 for altitude computation
+* **Barometer** TE MS5607-02BA for altitude computation
 * **IMU** STM LSM6DSO32x for acceleration and rotation data
 * **High-G accelerometer** STM LSM6DSV320XTR (±320 g) when things get tough
 * **Magnetometer** STM LIS3MDL for attitude reference

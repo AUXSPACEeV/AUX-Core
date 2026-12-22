@@ -1,25 +1,25 @@
-ERC report (2026-12-21T19:16:54, Encoding UTF8)
+ERC report (2026-12-22T02:00:54, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(26.67 mm, 99.06 mm): Symbol C21 [C_Small]
+    @(25.40 mm, 99.06 mm): Symbol C21 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(33.02 mm, 99.06 mm): Symbol C24 [C_Small]
+    @(31.75 mm, 99.06 mm): Symbol C24 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(82.55 mm, 111.76 mm): Symbol C20 [C_Small]
+    @(76.20 mm, 111.76 mm): Symbol C20 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(109.22 mm, 35.56 mm): Symbol C12 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(124.46 mm, 105.41 mm): Symbol C9 [C_Small]
+    @(130.81 mm, 105.41 mm): Symbol C9 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(132.08 mm, 105.41 mm): Symbol C10 [C_Small]
+    @(137.16 mm, 105.41 mm): Symbol C10 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(143.51 mm, 35.56 mm): Symbol C18 [C_Small]
@@ -28,22 +28,25 @@ Report includes: Errors, Warnings
     @(177.80 mm, 54.61 mm): Symbol C23 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(199.39 mm, 104.14 mm): Symbol C7 [C_Small]
+    @(203.20 mm, 104.14 mm): Symbol C7 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(207.01 mm, 104.14 mm): Symbol C8 [C_Small]
+    @(210.82 mm, 104.14 mm): Symbol C8 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(245.11 mm, 60.96 mm): Symbol C22 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(266.70 mm, 105.41 mm): Symbol C16 [C_Small]
+    @(265.43 mm, 105.41 mm): Symbol C16 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
-    @(43.18 mm, 134.62 mm): Symbol C4 [C_Small]
+    @(43.18 mm, 134.62 mm): Symbol C26 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(106.68 mm, 133.35 mm): Symbol C25 [C_Small]
+[lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
+    ; warning
+    @(184.15 mm, 139.70 mm): Symbol C27 [C_Small]
 [lib_symbol_mismatch]: Symbol 'C_Small' doesn't match copy in library 'Device'
     ; warning
     @(242.57 mm, 114.30 mm): Symbol C19 [C_Small]
@@ -78,7 +81,7 @@ Report includes: Errors, Warnings
 ***** Sheet /Sensors and Peripherals/
 [pin_to_pin]: Pins of type Bidirectional and Power output are connected
     ; warning
-    @(48.26 mm, 109.22 mm): Symbol U7 Pin 9 [SDO/SA1, Bidirectional, Line]
+    @(46.99 mm, 109.22 mm): Symbol U7 Pin 9 [SDO/SA1, Bidirectional, Line]
     @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
 [pin_to_pin]: Pins of type Bidirectional and Power output are connected
     ; warning
@@ -103,7 +106,7 @@ Report includes: Errors, Warnings
     @(208.28 mm, 104.14 mm): Symbol U8 Pin 3 [CFG3/SDA, Bidirectional, Line]
     @(49.53 mm, 195.58 mm): Symbol #FLG01 Pin 1 [Power output, Line]
 
- ** ERC messages: 28  Errors 0  Warnings 28
+ ** ERC messages: 29  Errors 0  Warnings 29
 
  ** Ignored checks:
     - Global label only appears once in the schematic
