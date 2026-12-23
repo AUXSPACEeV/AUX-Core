@@ -22,6 +22,19 @@ global:
   # Name every output after the project, e.g. AUXSPACE_core_pcb-bom.csv
   output: '%f-%i%I%v.%x'
 
+filters:
+  # Used instead of KiBot's default BOM filter, which also drops mounting holes
+  # and with them the standoffs (H1-H4). Parts excluded from the BOM in KiCad
+  # are left out either way.
+  - name: bom_exclude
+    comment: Test points and fiducials
+    type: generic
+    exclude_any:
+      - column: References
+        regex: '^TP[0-9]'
+      - column: References
+        regex: '^FID'
+
 outputs:
   # ── Fabrication ────────────────────────────────────────────────────────────
   - name: gerbers
@@ -71,6 +84,7 @@ outputs:
     type: bom
     dir: assembly
     options: &bom_opts
+      exclude_filter: bom_exclude
       columns:
         - Row
         - field: References
