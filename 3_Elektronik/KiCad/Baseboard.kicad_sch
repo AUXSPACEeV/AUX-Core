@@ -4693,7 +4693,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4709,7 +4709,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MountingHole_Pad"
+		(property "Value" "Standoff M2.5x11mm"
 			(at 250.19 261.6199 0)
 			(hide yes)
 			(show_name no)
@@ -4732,7 +4732,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/971110154.pdf"
 			(at 252.73 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -4765,7 +4765,7 @@
 				)
 			)
 		)
-		(property "WE_PTNBR" ""
+		(property "WE_PTNBR" "971110154"
 			(at 252.73 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -4817,7 +4817,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -4833,7 +4833,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MountingHole_Pad"
+		(property "Value" "Standoff M2.5x11mm"
 			(at 273.05 261.6199 0)
 			(hide yes)
 			(show_name no)
@@ -4856,7 +4856,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/971110154.pdf"
 			(at 275.59 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -4889,7 +4889,7 @@
 				)
 			)
 		)
-		(property "WE_PTNBR" ""
+		(property "WE_PTNBR" "971110154"
 			(at 275.59 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -4955,7 +4955,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x10_Odd_Even"
+		(property "Value" "SAMTEC_FW-10-03-L-D-215-170-A (PIN)"
 			(at 58.166 165.1 0)
 			(hide yes)
 			(show_name no)
@@ -4966,7 +4966,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AUXSPACE:SAMTEC_TFM-110-02-S-D-A"
+		(property "Footprint" "AUXSPACE:SAMTEC_FW-10-03-L-D-215-170-A"
 			(at 57.15 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -4977,7 +4977,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/productspecs/sfm-tfm.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/fw_sm.pdf"
 			(at 57.15 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -4988,7 +4988,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Samtec FW board stacker, 2x10, 1.27 mm pitch, SMT, 5.46 mm board space, 4.32 mm post, alignment pins, mates with FLE"
 			(at 57.15 179.07 0)
 			(hide yes)
 			(show_name no)
@@ -5156,7 +5156,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x10_Odd_Even"
+		(property "Value" "SAMTEC_FLE-110-01-G-DV (SOCKET)"
 			(at 58.42 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -5167,7 +5167,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AUXSPACE:SAMTEC_SFM-110-02-L-D-A-P-TR"
+		(property "Footprint" "AUXSPACE:SAMTEC_FLE-110-01-G-DV"
 			(at 57.15 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -5178,7 +5178,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/productspecs/sfm-tfm.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/fle_sm.pdf"
 			(at 57.15 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -5189,7 +5189,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Samtec FLE socket strip, 2x10, 1.27 mm pitch, SMT, mates with FW"
 			(at 57.15 236.22 0)
 			(hide yes)
 			(show_name no)
@@ -5497,7 +5497,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -5513,7 +5513,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MountingHole_Pad"
+		(property "Value" "Standoff M2.5x11mm"
 			(at 257.81 261.6199 0)
 			(hide yes)
 			(show_name no)
@@ -5536,7 +5536,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/971110154.pdf"
 			(at 260.35 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -5569,7 +5569,7 @@
 				)
 			)
 		)
-		(property "WE_PTNBR" ""
+		(property "WE_PTNBR" "971110154"
 			(at 260.35 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -5911,7 +5911,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x10_Odd_Even"
+		(property "Value" "SAMTEC_FW-10-03-L-D-215-170-A (PIN)"
 			(at 69.85 34.29 0)
 			(hide yes)
 			(show_name no)
@@ -5922,7 +5922,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AUXSPACE:SAMTEC_TFM-110-02-S-D-A"
+		(property "Footprint" "AUXSPACE:SAMTEC_FW-10-03-L-D-215-170-A"
 			(at 68.58 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -5933,7 +5933,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/productspecs/sfm-tfm.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/fw_sm.pdf"
 			(at 68.58 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -5944,7 +5944,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Samtec FW board stacker, 2x10, 1.27 mm pitch, SMT, 5.46 mm board space, 4.32 mm post, alignment pins, mates with FLE"
 			(at 68.58 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -6215,7 +6215,7 @@
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim yes)
-		(in_bom no)
+		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
@@ -6231,7 +6231,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "MountingHole_Pad"
+		(property "Value" "Standoff M2.5x11mm"
 			(at 265.43 261.6199 0)
 			(hide yes)
 			(show_name no)
@@ -6254,7 +6254,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/971110154.pdf"
 			(at 267.97 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -6287,7 +6287,7 @@
 				)
 			)
 		)
-		(property "WE_PTNBR" ""
+		(property "WE_PTNBR" "971110154"
 			(at 267.97 261.62 0)
 			(hide yes)
 			(show_name no)
@@ -6431,7 +6431,7 @@
 				)
 			)
 		)
-		(property "Value" "Conn_02x10_Odd_Even"
+		(property "Value" "SAMTEC_FLE-110-01-G-DV (SOCKET)"
 			(at 69.85 97.79 0)
 			(hide yes)
 			(show_name no)
@@ -6442,7 +6442,7 @@
 				)
 			)
 		)
-		(property "Footprint" "AUXSPACE:SAMTEC_SFM-110-02-L-D-A-P-TR"
+		(property "Footprint" "AUXSPACE:SAMTEC_FLE-110-01-G-DV"
 			(at 68.58 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6453,7 +6453,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://suddendocs.samtec.com/productspecs/sfm-tfm.pdf"
+		(property "Datasheet" "https://suddendocs.samtec.com/catalog_english/fle_sm.pdf"
 			(at 68.58 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -6464,7 +6464,7 @@
 				)
 			)
 		)
-		(property "Description" "Generic connector, double row, 02x10, odd/even pin numbering scheme (row 1 odd numbers, row 2 even numbers), script generated (kicad-library-utils/schlib/autogen/connector/)"
+		(property "Description" "Samtec FLE socket strip, 2x10, 1.27 mm pitch, SMT, mates with FW"
 			(at 68.58 111.76 0)
 			(hide yes)
 			(show_name no)

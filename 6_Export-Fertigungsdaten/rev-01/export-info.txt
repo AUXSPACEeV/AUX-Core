@@ -1,8 +1,14 @@
 revision:  rev-01
 project:   3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pro
-date:      2026-12-22T02:27:06+01:00
-commit:    59ea358448e3ba1bb5735003a3fcdadc8330e418
+date:      2026-12-23T18:07:34+01:00
+commit:    5895608de734ff43e1e0f55bf6f28ab313fbc4b5
 worktree:  DIRTY (uncommitted changes in 3_Elektronik/KiCad, export does not match the commit)
             M 3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pcb
+            M 3_Elektronik/KiCad/Baseboard.kicad_sch
+           ?? 3_Elektronik/KiCad/3D-Models/FLE-110-01-G-DV.step
+           ?? 3_Elektronik/KiCad/3D-Models/FW-10-03-L-D-215-170-A.step
+           ?? 3_Elektronik/KiCad/3D-Models/WE_971110154_standoff_11mm.step
+           ?? 3_Elektronik/KiCad/AUXSPACE.pretty/SAMTEC_FLE-110-01-G-DV.kicad_mod
+           ?? 3_Elektronik/KiCad/AUXSPACE.pretty/SAMTEC_FW-10-03-L-D-215-170-A.kicad_mod
 kicad-cli: 10.0.9
 checks:    ERC/DRC passed (errors only; see Reports/ for warnings)

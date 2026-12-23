@@ -1,8 +1,233 @@
 ** Drc report for AUXSPACE_core_pcb.kicad_pcb **
-** Created on 2026-12-22T02:26:30 **
+** Created on 2026-12-23T18:06:41 **
 ** Report includes: Errors, Warnings **
 
-** Found 1 DRC violations **
+** Found 76 DRC violations **
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(150.5589 mm, 88.3295 mm): Footprint R6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(128.0000 mm, 84.0000 mm): Footprint C19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(143.5000 mm, 107.9874 mm): Footprint C12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(171.0000 mm, 79.0105 mm): Footprint H1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(126.7125 mm, 113.0000 mm): Footprint D4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(136.0000 mm, 83.2099 mm): Footprint Q2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Diode_SMD'
+    Local override; warning
+    @(141.6229 mm, 83.2024 mm): Footprint D13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(133.2337 mm, 83.2155 mm): Footprint R40
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(160.9000 mm, 117.2469 mm): Footprint R17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(158.5000 mm, 115.5000 mm): Footprint TP10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_LGA'
+    Local override; warning
+    @(146.7226 mm, 98.2562 mm): Footprint U7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(141.7919 mm, 100.6809 mm): Footprint TP7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(129.9625 mm, 115.0000 mm): Footprint R18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(141.7500 mm, 107.9874 mm): Footprint C18
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(159.2457 mm, 83.7631 mm): Footprint C26
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(150.5000 mm, 104.7500 mm): Footprint C23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(147.2619 mm, 94.5064 mm): Footprint C20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(148.7946 mm, 88.3114 mm): Footprint R4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(124.4000 mm, 84.0003 mm): Footprint R23
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(153.4000 mm, 95.8000 mm): Footprint C5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(148.8406 mm, 83.2539 mm): Footprint C27
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(126.6750 mm, 117.0000 mm): Footprint D5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(158.9000 mm, 101.1500 mm): Footprint C7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_TO_SOT_SMD'
+    Local override; warning
+    @(134.4000 mm, 105.5000 mm): Footprint Q1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'LED_SMD'
+    Local override; warning
+    @(126.7125 mm, 115.0000 mm): Footprint D3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(158.9000 mm, 102.6600 mm): Footprint C8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(151.4950 mm, 84.0000 mm): Footprint C25
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(129.9510 mm, 116.9781 mm): Footprint R22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(166.0000 mm, 112.5000 mm): Footprint C16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(129.0000 mm, 121.0105 mm): Footprint H4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(137.0000 mm, 105.5000 mm): Footprint R11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(163.9000 mm, 117.2577 mm): Footprint R2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Connector_JST'
+    Local override; warning
+    @(176.5000 mm, 109.3000 mm): Footprint J5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(142.2000 mm, 98.0000 mm): Footprint C21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(150.5000 mm, 103.0000 mm): Footprint C22
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(157.1000 mm, 113.0000 mm): Footprint R16
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(129.8875 mm, 113.0000 mm): Footprint R21
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(150.5000 mm, 99.5000 mm): Footprint R10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(150.5000 mm, 101.2500 mm): Footprint R9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(131.0000 mm, 84.0000 mm): Footprint R30
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(129.5000 mm, 84.0000 mm): Footprint R33
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(171.0000 mm, 121.0105 mm): Footprint H3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(153.3457 mm, 112.1667 mm): Footprint TP9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(158.9000 mm, 99.5500 mm): Footprint C10
+[lib_footprint_issues]: The current configuration does not include the footprint library 'MountingHole'
+    Local override; warning
+    @(129.0000 mm, 79.0105 mm): Footprint H2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(147.0652 mm, 100.6350 mm): Footprint TP8
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(143.9500 mm, 98.0000 mm): Footprint C24
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(155.3500 mm, 113.0000 mm): Footprint R14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Package_SO'
+    Local override; warning
+    @(162.3260 mm, 112.5397 mm): Footprint U3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(125.9554 mm, 84.0000 mm): Footprint R34
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(158.9000 mm, 98.0500 mm): Footprint C9
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(164.7093 mm, 83.5171 mm): Footprint R37
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(170.6254 mm, 110.9452 mm): Footprint C13
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(173.2410 mm, 86.1012 mm): Footprint TP5
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(171.1111 mm, 83.4894 mm): Footprint R39
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(151.4979 mm, 117.4532 mm): Footprint R1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(168.9831 mm, 83.4961 mm): Footprint R35
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(166.8778 mm, 83.4961 mm): Footprint R36
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(151.7500 mm, 112.5000 mm): Footprint R19
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(173.6600 mm, 113.9250 mm): Footprint C15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(171.1216 mm, 86.0923 mm): Footprint TP4
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(164.7487 mm, 86.0972 mm): Footprint TP3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(175.3752 mm, 86.1000 mm): Footprint TP6
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(169.0000 mm, 86.1222 mm): Footprint TP1
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(173.6600 mm, 112.4250 mm): Footprint C17
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Capacitor_SMD'
+    Local override; warning
+    @(173.6600 mm, 110.9250 mm): Footprint C14
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(166.8775 mm, 86.0972 mm): Footprint TP2
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(173.2780 mm, 83.5000 mm): Footprint R38
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(158.9609 mm, 116.0595 mm): Footprint R7
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(155.5000 mm, 116.5000 mm): Footprint TP12
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(151.7500 mm, 111.0000 mm): Footprint R20
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(171.3476 mm, 113.2392 mm): Footprint R15
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(151.5000 mm, 116.0000 mm): Footprint R3
+[lib_footprint_issues]: The current configuration does not include the footprint library 'TestPoint'
+    Local override; warning
+    @(160.9836 mm, 116.7052 mm): Footprint TP11
+[lib_footprint_issues]: The current configuration does not include the footprint library 'Resistor_SMD'
+    Local override; warning
+    @(157.5000 mm, 116.0667 mm): Footprint R5
 [silk_overlap]: Silkscreen clearance
     Rule: board setup constraints silk; warning
     @(124.7355 mm, 91.2589 mm): PCB text 'BOOTSEL' on F.Silkscreen

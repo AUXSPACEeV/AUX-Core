@@ -21,7 +21,7 @@ with other Auxspace Avionics stack components, such as
 * **CAN bus** (TCAN334) for communication with the other stack PCBs
 * **µSD card** for logging
 * **USB-C with 9 V Power Delivery** (CH224A sink) for programming, debugging and supply
-* **Stack connector** Samtec TFM-110-02-S-D-A / SFM-110-02-L-D-A for the avionics stack
+* **Stack connector** Samtec FW-10-03-L-D-215-170-A / FLE-110-01-G-DV for the avionics stack (11 mm spacing, Würth standoff 971110154)
 * **Status LEDs** for power, SD activity and board state
 
 ## Stack connector
