@@ -1,24 +1,12 @@
 ** Drc report for AUXSPACE_core_pcb.kicad_pcb **
-** Created on 2026-12-24T02:30:55 **
+** Created on 2026-12-24T02:39:25 **
 ** Report includes: Errors, Warnings **
 
 ** Found 0 DRC violations **
 
 ** Found 0 unconnected pads **
 
-** Found 4 Footprint errors **
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Do not populate' settings differ
-    Local override; warning
-    @(151.4979 mm, 117.4532 mm): Footprint R1
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Do not populate' settings differ
-    Local override; warning
-    @(151.5000 mm, 116.0000 mm): Footprint R3
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Do not populate' settings differ
-    Local override; warning
-    @(157.5000 mm, 116.0667 mm): Footprint R5
-[footprint_symbol_mismatch]: Footprint attributes don't match symbol: 'Do not populate' settings differ
-    Local override; warning
-    @(158.9609 mm, 116.0595 mm): Footprint R7
+** Found 0 Footprint errors **
 
 ** Ignored checks **
     - Footprint has no courtyard defined
