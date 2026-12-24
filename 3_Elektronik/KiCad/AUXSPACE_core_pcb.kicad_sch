@@ -1027,7 +1027,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "5f84cab6-c0d9-41ca-99e3-d7a263a27a4d")
 		(property "Reference" "R7"
 			(at 246.38 116.84 90)
@@ -1150,7 +1150,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp yes)
+		(dnp no)
 		(uuid "dcf85bba-3087-4743-a7ad-dab0bfd669e1")
 		(property "Reference" "R5"
 			(at 246.38 110.49 90)
