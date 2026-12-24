@@ -254,6 +254,16 @@
 	)
 	(wire
 		(pts
+			(xy 182.88 166.37) (xy 191.77 166.37)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0d7618e8-c436-4656-be39-ecbc5fb770cd")
+	)
+	(wire
+		(pts
 			(xy 215.9 83.82) (xy 215.9 95.25)
 		)
 		(stroke
@@ -771,7 +781,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "16a80154-00c0-4cf9-bcc2-58a00cb0bd98")
 		(property "Reference" "R1"
 			(at 246.126 123.19 90)
@@ -894,7 +904,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "49606556-7e74-4bbb-bbb5-35ab31f55496")
 		(property "Reference" "R3"
 			(at 246.38 129.54 90)
@@ -1017,7 +1027,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "5f84cab6-c0d9-41ca-99e3-d7a263a27a4d")
 		(property "Reference" "R7"
 			(at 246.38 116.84 90)
@@ -1140,7 +1150,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "dcf85bba-3087-4743-a7ad-dab0bfd669e1")
 		(property "Reference" "R5"
 			(at 246.38 110.49 90)
@@ -1558,6 +1568,16 @@
 				(justify right)
 			)
 		)
+		(pin "POWER_GOOD" passive
+			(at 182.88 166.37 0)
+			(uuid "2bab9051-501d-40d8-b6bf-faf04b0d6ccd")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
 		(instances
 			(project "AUXSPACE_core_pcb"
 				(path "/fcf947be-69e5-4a5f-82aa-820e73da8230"
@@ -1872,6 +1892,16 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
+			)
+		)
+		(pin "POWER_GOOD" passive
+			(at 191.77 166.37 180)
+			(uuid "bf36ae13-1542-43b3-b3d0-adf11469b9ea")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances

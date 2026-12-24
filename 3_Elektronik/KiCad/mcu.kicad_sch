@@ -2627,10 +2627,6 @@
 		(at 109.22 82.55)
 		(uuid "c21a039a-6f82-41cd-b39a-3d25dcd347b7")
 	)
-	(no_connect
-		(at 109.22 107.95)
-		(uuid "faf5eba4-6b40-4a81-9abe-1f383d141d5b")
-	)
 	(wire
 		(pts
 			(xy 179.07 110.49) (xy 190.5 110.49)
@@ -2920,6 +2916,16 @@
 			(type default)
 		)
 		(uuid "3cae50da-04c0-4439-b72c-0a246465b13d")
+	)
+	(wire
+		(pts
+			(xy 109.22 107.95) (xy 129.54 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3cb21fb1-5e67-4812-b8e8-21292da7949d")
 	)
 	(wire
 		(pts
@@ -3932,6 +3938,17 @@
 			(justify right)
 		)
 		(uuid "58b72573-a4d1-438c-b978-48be8d4c9c2e")
+	)
+	(hierarchical_label "POWER_GOOD"
+		(shape passive)
+		(at 129.54 107.95 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "6013e64b-1ebe-42db-bb93-e83bf91371ab")
 	)
 	(hierarchical_label "SD_DAT1"
 		(shape passive)
