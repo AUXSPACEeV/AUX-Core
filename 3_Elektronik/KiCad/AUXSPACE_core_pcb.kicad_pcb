@@ -36350,7 +36350,7 @@
 	(gr_text "- 0°"
 		(locked yes)
 		(at 120.127861 100.5 0)
-		(layer "F.SilkS")
+		(layer "Dwgs.User")
 		(uuid "4e441d77-4077-41de-b960-8ecbb2f4ea66")
 		(effects
 			(font

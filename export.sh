@@ -299,7 +299,7 @@ kicad-cli sch export bom "${bom_args[@]}" -o "$OUT/Assembly/$PROJECT-bom.csv" "$
 
 step "Pick & place"
 for side in front back; do
-    kicad-cli pcb export pos --format csv --units mm --side "$side" \
+    kicad-cli pcb export pos --format csv --units mm --side "$side" --exclude-dnp \
         -o "$OUT/Assembly/$PROJECT-pos-$side.csv" "$PCB"
 done
 
