@@ -77,3 +77,16 @@ KiCad's own library (`${KICAD10_3DMODEL_DIR}`).
 
 Hardware is released under the CERN Open Hardware Licence Version 2 - Permissive,
 see [`LICENSE`](./LICENSE).
+
+**Files from manufacturers are not covered by this license.** This applies to 3D models,
+symbols and footprints that were taken from manufacturers or their libraries, including the 3D
+models in [`3_Elektronik/KiCad/3D-Models`](./3_Elektronik/KiCad/3D-Models) and the copies of them in the exported STEP files. They stay under the
+terms of their owners:
+
+* Würth Elektronik: license terms of their
+  [KiCad library](https://github.com/WurthElektronik/KiCad-Library)
+* Samtec `SFM-110-02-L-D-A` and `TFM-110-02-S-D-A`: CC BY-ND 4.0
+* All others: terms of the respective manufacturer
+
+These 3D models are our own and are covered by the license above: `FLE-110-01-G-DV`,
+`FW-10-03-L-D-215-170-A` and `WE_971110154_standoff_11mm`.
