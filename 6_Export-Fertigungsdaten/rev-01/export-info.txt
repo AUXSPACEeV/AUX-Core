@@ -1,7 +1,7 @@
 revision:  rev-01
 project:   3_Elektronik/KiCad/AUXSPACE_core_pcb.kicad_pro
-date:      2026-12-27T13:45:57+01:00
-commit:    ce70e2e4dfa9adee51d5a52bdecbce1468ff13af
+date:      2026-12-28T23:28:48+01:00
+commit:    035754572c57dc3a844d392b42932aca85d3c7e0
 worktree:  clean
 kicad-cli: 10.0.9
 checks:    ERC/DRC passed (errors only; see Reports/ for warnings)

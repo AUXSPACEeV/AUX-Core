@@ -1,8 +1,11 @@
 ** Drc report for AUXSPACE_core_pcb.kicad_pcb **
-** Created on 2026-12-27T13:45:20 **
+** Created on 2026-12-28T23:28:11 **
 ** Report includes: Errors, Warnings **
 
-** Found 0 DRC violations **
+** Found 1 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(152.3500 mm, 106.7500 mm): Track [/MCU/STATE_LED] on F.Cu, length 0.6000 mm
 
 ** Found 0 unconnected pads **
 
