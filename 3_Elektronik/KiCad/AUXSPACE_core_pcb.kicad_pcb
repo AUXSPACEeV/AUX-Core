@@ -45243,14 +45243,6 @@
 		(uuid "8ec5d105-bae8-4185-a54d-d5470071e2a8")
 	)
 	(segment
-		(start 152.35 106.75)
-		(end 152.95 106.75)
-		(width 0.2)
-		(layer "F.Cu")
-		(net "/MCU/STATE_LED")
-		(uuid "b0831cc3-3cf7-40bc-9aae-e8809693c362")
-	)
-	(segment
 		(start 132.2 111.5)
 		(end 130.7125 112.9875)
 		(width 0.2)
